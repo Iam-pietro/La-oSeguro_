@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergência - Laço Seguro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .emergency-header {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        .emergency-alert {
+            background: #fff3cd;
+            border: 2px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .emergency-alert i {
+            color: #856404;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .profile-emergency {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+            padding: 30px;
+            margin: 20px 0;
+            border-left: 5px solid #dc3545;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .critical-info {
+            background: #f8d7da;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-emergency {
+            background: #dc3545;
+            color: white;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .btn-emergency:hover {
+            background: #c82333;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .instructions {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-light);
+        }
+
+        .instructions i {
+            font-size: 3rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        .samu-button {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .samu-button:hover {
+            background: #c82333;
+            transform: scale(1.05);
+        }
+
+        .demo-badge {
+            background: #ffc107;
+            color: #856404;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin: 10px auto;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header de Emergência -->
+    <header class="emergency-header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-first-aid"></i>
+                <div>
+                    <h1>Laço Seguro - Modo Emergência</h1>
+                    <p>Informações médicas críticas para socorro</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Alerta de Emergência -->
+    <div class="container">
+        <div class="emergency-alert">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h2>ESTA PESSOA PRECISA DE AJUDA</h2>
+            <p>Esta pessoa possui condições médicas que requerem atenção especial</p>
+            
+            <!-- Botão SAMU -->
+            <button class="samu-button" onclick="window.open('tel:192', '_self')">
+                <i class="fas fa-ambulance"></i> LIGAR PARA SAMU - 192
+            </button>
+        </div>
+
+        <!-- Instruções (quando não há código) -->
+        <div id="instructions" class="instructions">
+            <i class="fas fa-qrcode"></i>
+            <h2>Escaneie o QR Code da Pulseira</h2>
+            <p>Use a câmera do seu celular para escanear o QR Code que está na pulseira</p>
+            
+            <div style="margin-top: 30px; padding: 20px; background: var(--light-bg); border-radius: 10px;">
+                <h4><i class="fas fa-info-circle"></i> Pulseiras de Demonstração:</h4>
+                <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;">
+                    <a href="?codigo=LJDEMO01" class="btn btn-secondary">LJDEMO01 - Maria Silva (Diabetes)</a>
+                    <a href="?codigo=LJDEMO02" class="btn btn-secondary">LJDEMO02 - João Oliveira (Cardíaco)</a>
+                    <a href="?codigo=LJDEMO03" class="btn btn-secondary">LJDEMO03 - Ana Costa (Asma)</a>
+                </div>
+            </div>
+            
+            <div style="margin-top: 20px; padding: 15px; background: #e9f5f9; border-radius: 8px;">
+                <h4><i class="fas fa-graduation-cap"></i> Como escanear:</h4>
+                <ol style="text-align: left; margin: 15px 0;">
+                    <li>Abra a câmera do seu celular</li>
+                    <li>Aponte para o QR Code na pulseira</li>
+                    <li>Toque na notificação que aparecer</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Resultado da Busca (aparece quando tem código na URL) -->
+        <div id="profile-result" class="hidden">
+            <div class="profile-emergency">
+                <div class="profile-header" style="text-align: center; margin-bottom: 20px;">
+                    <h3 id="emergency-name">Nome da Pessoa</h3>
+                    <p>Informações Médicas de Emergência</p>
+                    <div id="demo-badge-container"></div>
+                </div>
+
+                <div class="critical-info">
+                    <h4><i class="fas fa-exclamation-circle"></i> Informações Críticas</h4>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-label">Tipo Sanguíneo</div>
+                            <div class="info-value" id="emergency-blood">Não informado</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Alergias Graves</div>
+                            <div class="info-value" id="emergency-allergies">Nenhuma alergia conhecida</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Condições Médicas</div>
+                            <div class="info-value" id="emergency-conditions">Nenhuma condição médica informada</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Contato de Emergência</div>
+                        <div class="info-value" id="emergency-phone">Não informado</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Responsável</div>
+                        <div class="info-value" id="emergency-responsible">Não informado</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Medicamentos em Uso</div>
+                        <div class="info-value" id="emergency-medications">Nenhum medicamento em uso</div>
+                    </div>
+                </div>
+
+                <div class="contact-buttons">
+                    <button class="btn btn-emergency" id="callBtn">
+                        <i class="fas fa-phone"></i> Ligar para Contato
+                    </button>
+                    <button class="samu-button" onclick="window.open('tel:192', '_self')">
+                        <i class="fas fa-ambulance"></i> SAMU - 192
+                    </button>
+                </div>
+
+                <div style="margin-top: 20px; padding: 15px; background: #e9f5f9; border-radius: 8px; text-align: center;">
+                    <p><strong>Código desta pulseira:</strong> <span id="profile-code-display">LJABC123</span></p>
+                    <p style="margin-top: 10px; font-size: 0.9rem;">
+                        <i class="fas fa-info-circle"></i> 
+                        Forneça este código aos serviços de emergência
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Não Encontrado -->
+        <div id="not-found" class="hidden">
+            <div class="card" style="text-align: center; max-width: 500px; margin: 0 auto;">
+                <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: var(--danger); margin-bottom: 20px;"></i>
+                <h3>QR Code Inválido</h3>
+                <p>O QR Code escaneado não está cadastrado em nosso sistema.</p>
+                <p>Verifique se:</p>
+                <ul style="text-align: left; margin: 15px 0;">
+                    <li>O QR Code é original da pulseira Laço Seguro</li>
+                    <li>A pulseira foi ativada pelo administrador</li>
+                    <li>Você escaneou o código corretamente</li>
+                </ul>
+                
+                <div style="margin-top: 20px;">
+                    <p><strong>Pulseiras de teste:</strong></p>
+                    <div style="display: flex; flex-direction: column; gap: 10px; margin: 15px 0;">
+                        <a href="?codigo=LJDEMO01" class="btn btn-secondary">Testar LJDEMO01</a>
+                        <a href="?codigo=LJDEMO02" class="btn btn-secondary">Testar LJDEMO02</a>
+                        <a href="?codigo=LJDEMO03" class="btn btn-secondary">Testar LJDEMO03</a>
+                    </div>
+                </div>
+                
+                <div class="contact-buttons">
+                    <button class="btn btn-secondary" onclick="window.location.href='index.html'">
+                        <i class="fas fa-home"></i> Sistema Principal
+                    </button>
+                    <button class="samu-button" onclick="window.open('tel:192', '_self')">
+                        <i class="fas fa-ambulance"></i> SAMU - 192
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="copyright">
+                <p>&copy; 2024 Liga Jovem - Laço Seguro. Todos os direitos reservados.</p>
+                <p style="margin-top: 10px; font-size: 0.8rem;">
+                    <i class="fas fa-shield-alt"></i> 
+                    Sistema de emergência - Use estas informações apenas para ajudar
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ========== SISTEMA DE EMERGÊNCIA - COMPLETO ==========
+
+        // Pulseiras de Demonstração
+        const PULSEIRAS_DEMO = [
+            {
+                id: "LJDEMO01",
+                pulseiraCode: "LJDEMO01",
+                nome: "Maria Silva Santos",
+                telefone: "(11) 99999-9999",
+                tipoSanguineo: "O+",
+                responsavel: "Carlos Silva",
+                alergias: "Penicilina, Amendoim",
+                medicamentos: "Insulina, Losartana",
+                condicoes: "Diabetes Tipo 2, Hipertensão",
+                dataCriacao: "15/03/2024",
+                dataAtualizacao: new Date().toISOString(),
+                criadoPor: "demo",
+                status: "ativa"
+            },
+            {
+                id: "LJDEMO02",
+                pulseiraCode: "LJDEMO02",
+                nome: "João Oliveira Pereira",
+                telefone: "(11) 98888-8888",
+                tipoSanguineo: "A-",
+                responsavel: "Ana Pereira",
+                alergias: "Iodo, Mariscos",
+                medicamentos: "Warfarina, AAS",
+                condicoes: "Problema Cardíaco, AVC Prévio",
+                dataCriacao: "15/03/2024",
+                dataAtualizacao: new Date().toISOString(),
+                criadoPor: "demo",
+                status: "ativa"
+            },
+            {
+                id: "LJDEMO03",
+                pulseiraCode: "LJDEMO03",
+                nome: "Ana Costa Rodrigues",
+                telefone: "(11) 97777-7777",
+                tipoSanguineo: "B+",
+                responsavel: "Pedro Rodrigues",
+                alergias: "Poeira, Ácaros",
+                medicamentos: "Bombinha de Asma, Antialérgico",
+                condicoes: "Asma Grave, Rinite Alérgica",
+                dataCriacao: "15/03/2024",
+                dataAtualizacao: new Date().toISOString(),
+                criadoPor: "demo",
+                status: "ativa"
+            }
+        ];
+
+        // Carregar pulseiras demo no localStorage se não existirem
+        function carregarPulseirasDemo() {
+            const pulseirasExistentes = JSON.parse(localStorage.getItem('lacoSeguroPulseiras')) || [];
+            
+            if (pulseirasExistentes.length === 0) {
+                localStorage.setItem('lacoSeguroPulseiras', JSON.stringify(PULSEIRAS_DEMO));
+                console.log('✅ Pulseiras demo carregadas no localStorage');
+            }
+        }
+
+        // Verificar automaticamente se há código na URL ao carregar a página
+        document.addEventListener('DOMContentLoaded', function() {
+            // Carregar pulseiras demo
+            carregarPulseirasDemo();
+            
+            const urlParams = new URLSearchParams(window.location.search);
+            const codeFromUrl = urlParams.get('codigo');
+            
+            console.log('🔗 Verificando URL por código QR...');
+            
+            if (codeFromUrl) {
+                console.log('✅ Código detectado na URL:', codeFromUrl);
+                // Esconder instruções e buscar automaticamente
+                document.getElementById('instructions').classList.add('hidden');
+                buscarPulseira(codeFromUrl.toUpperCase());
+            } else {
+                console.log('ℹ️ Nenhum código na URL - Mostrando instruções');
+                // Mostrar instruções para escanear QR Code
+                document.getElementById('instructions').classList.remove('hidden');
+                document.getElementById('profile-result').classList.add('hidden');
+                document.getElementById('not-found').classList.add('hidden');
+            }
+        });
+
+        // Função para buscar pulseira (procura no localStorage E nas demos)
+        function buscarPulseira(code) {
+            console.log('🔍 Buscando pulseira:', code);
+            
+            if (!validateUserCode(code)) {
+                console.log('❌ Código inválido');
+                mostrarNaoEncontrado();
+                return;
+            }
+
+            // Buscar pulseira no localStorage (inclui demos)
+            const pulseiras = JSON.parse(localStorage.getItem('lacoSeguroPulseiras')) || [];
+            console.log('📦 Pulseiras disponíveis:', pulseiras.length);
+            
+            // Buscar pelo código da pulseira
+            const profile = pulseiras.find(p => p.pulseiraCode === code);
+            console.log('✅ Pulseira encontrada:', profile ? 'Sim' : 'Não');
+            
+            if (profile) {
+                displayEmergencyProfile(profile);
+            } else {
+                mostrarNaoEncontrado();
+            }
+        }
+
+        // Função para exibir perfil em emergência
+        function displayEmergencyProfile(profile) {
+            console.log('🎯 Exibindo perfil de emergência:', profile);
+            
+            document.getElementById('instructions').classList.add('hidden');
+            document.getElementById('not-found').classList.add('hidden');
+            document.getElementById('profile-result').classList.remove('hidden');
+            
+            // Preencher informações
+            document.getElementById('emergency-name').textContent = profile.nome || 'Nome não informado';
+            document.getElementById('emergency-blood').textContent = profile.tipoSanguineo || 'Não informado';
+            document.getElementById('emergency-allergies').textContent = profile.alergias || 'Nenhuma alergia conhecida';
+            document.getElementById('emergency-conditions').textContent = profile.condicoes || 'Nenhuma condição médica informada';
+            document.getElementById('emergency-phone').textContent = profile.telefone || 'Não informado';
+            document.getElementById('emergency-responsible').textContent = profile.responsavel || 'Não informado';
+            document.getElementById('emergency-medications').textContent = profile.medicamentos || 'Nenhum medicamento em uso';
+            document.getElementById('profile-code-display').textContent = profile.pulseiraCode;
+            
+            // Adicionar badge se for demo
+            const demoBadgeContainer = document.getElementById('demo-badge-container');
+            demoBadgeContainer.innerHTML = '';
+            
+            if (profile.criadoPor === 'demo') {
+                const demoBadge = document.createElement('div');
+                demoBadge.className = 'demo-badge';
+                demoBadge.innerHTML = '<i class="fas fa-info-circle"></i> Pulseira de Demonstração';
+                demoBadgeContainer.appendChild(demoBadge);
+            }
+            
+            // Configurar botão de ligação
+            document.getElementById('callBtn').onclick = function() {
+                if (profile.telefone && profile.telefone !== 'Não informado') {
+                    const phone = profile.telefone.replace(/\D/g, '');
+                    if (phone.length >= 10) {
+                        window.open(`tel:${phone}`, '_self');
+                    } else {
+                        alert('Número de telefone inválido para ligação.');
+                    }
+                } else {
+                    alert('Nenhum telefone de emergência cadastrado.');
+                }
+            };
+        }
+
+        // Função para mostrar "não encontrado"
+        function mostrarNaoEncontrado() {
+            console.log('❌ Mostrando tela de não encontrado');
+            document.getElementById('instructions').classList.add('hidden');
+            document.getElementById('profile-result').classList.add('hidden');
+            document.getElementById('not-found').classList.remove('hidden');
+        }
+
+        // Função para validar código
+        function validateUserCode(code) {
+            const codeRegex = /^LJ[A-Z0-9]{6}$/;
+            return codeRegex.test(code);
+        }
+
+        // Exportar para testes
+        window.buscarPulseira = buscarPulseira;
+    </script>
+</body>
+</html>

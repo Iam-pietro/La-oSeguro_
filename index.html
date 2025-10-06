@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsável - Laço Seguro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+</head>
+<body>
+    <!-- Tela de Acesso do Responsável -->
+    <div class="login-container" id="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <i class="fas fa-user-shield"></i>
+                <h1>Laço Seguro - Responsável</h1>
+                <p>Acesso para editar informações da pulseira</p>
+            </div>
+            
+            <div id="login-alerts"></div>
+            
+            <form id="responsavelLoginForm">
+                <div class="form-group">
+                    <label for="pulseiraCode" class="required">Código da Pulseira</label>
+                    <input type="text" id="pulseiraCode" class="form-control" required 
+                           placeholder="Ex: LJDEMO01, LJDEMO02, LJDEMO03" style="text-transform: uppercase;">
+                    <small class="form-hint">Códigos demo: LJDEMO01, LJDEMO02, LJDEMO03</small>
+                </div>
+                
+                <button type="submit" class="btn" id="loginBtn">
+                    <i class="fas fa-unlock"></i> Acessar Pulseira
+                </button>
+            </form>
+            
+            <div class="switch-form">
+                <p>É o administrador? <a href="admin.html">Acessar sistema admin</a></p>
+                <p>Encontrou uma pulseira? <a href="emergencia.html">Acessar modo emergência</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sistema do Responsável (após login) -->
+    <div id="responsavel-app" style="display: none;">
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-user-shield"></i>
+                        <div>
+                            <h1>Laço Seguro - Responsável</h1>
+                            <p>Gerenciamento da pulseira</p>
+                        </div>
+                    </div>
+                    
+                    <div class="user-info">
+                        <div class="user-welcome">
+                            <strong id="welcomeResponsavel">Responsável</strong>
+                            <div class="user-code-badge">Código: <span id="pulseiraCodeBadge">-</span></div>
+                        </div>
+                        <button class="logout-btn" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i> Sair
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="container">
+                <div id="responsavel-alerts"></div>
+
+                <!-- Informações da Pulseira -->
+                <div class="card" style="text-align: center; background: var(--light-bg); border: 2px solid var(--primary-blue);">
+                    <h3 id="pulseiraNome">Carregando informações da pulseira...</h3>
+                    <div style="font-size: 1.5rem; font-weight: bold; color: var(--dark-blue); margin: 10px 0;">
+                        <span id="pulseiraCodeDisplay">-</span>
+                    </div>
+                    <p>Responsável: <span id="pulseiraResponsavel">-</span></p>
+                    <p style="margin-top: 10px; color: var(--success);">
+                        <i class="fas fa-check-circle"></i> Pulseira carregada com sucesso
+                    </p>
+                </div>
+
+                <!-- Formulário de Edição -->
+                <section id="edicao-pulseira">
+                    <h2 class="section-title">
+                        <i class="fas fa-edit"></i> Editar Informações da Pulseira
+                    </h2>
+                    <div class="card">
+                        <form id="responsavelMedicalForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="responsavelNome" class="required">Nome Completo do Dependente</label>
+                                    <input type="text" id="responsavelNome" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="responsavelTelefone" class="required">Telefone de Emergência</label>
+                                    <input type="tel" id="responsavelTelefone" class="form-control" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="responsavelTipoSanguineo" class="required">Tipo Sanguíneo</label>
+                                    <select id="responsavelTipoSanguineo" class="form-control" required>
+                                        <option value="">Selecione</option>
+                                        <option value="A+">A+</option>
+                                        <option value="A-">A-</option>
+                                        <option value="B+">B+</option>
+                                        <option value="B-">B-</option>
+                                        <option value="AB+">AB+</option>
+                                        <option value="AB-">AB-</option>
+                                        <option value="O+">O+</option>
+                                        <option value="O-">O-</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="responsavelResponsavel" class="required">Nome do Responsável</label>
+                                    <input type="text" id="responsavelResponsavel" class="form-control" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="responsavelAlergias">Alergias Conhecidas</label>
+                                <textarea id="responsavelAlergias" class="form-control" rows="2" placeholder="Liste as alergias (separadas por vírgula)"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="responsavelMedicamentos">Medicamentos em Uso</label>
+                                <textarea id="responsavelMedicamentos" class="form-control" rows="2" placeholder="Liste os medicamentos (separados por vírgula)"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="responsavelCondicoes">Condições Médicas</label>
+                                <textarea id="responsavelCondicoes" class="form-control" rows="2" placeholder="Descreva condições médicas relevantes"></textarea>
+                            </div>
+                            
+                            <div class="form-group" style="text-align: center; margin-top: 30px;">
+                                <button type="submit" class="btn" id="saveBtn">
+                                    <i class="fas fa-save"></i> Salvar Alterações
+                                </button>
+                                <button type="button" class="btn btn-secondary" onclick="testarEmergencia()" style="margin-left: 10px;">
+                                    <i class="fas fa-eye"></i> Testar Visualização
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- QR Code -->
+                <section id="visualizacao-qr">
+                    <h2 class="section-title">
+                        <i class="fas fa-qrcode"></i> QR Code da Pulseira
+                    </h2>
+                    <div class="card">
+                        <div style="text-align: center;">
+                            <div class="qr-code" id="responsavelQrcode"></div>
+                            <p style="margin-top: 15px; font-size: 0.9rem; color: var(--text-light);">
+                                <i class="fas fa-info-circle"></i> 
+                                Escaneie este QR Code em caso de emergência
+                            </p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // ========== SISTEMA DO RESPONSÁVEL - COMPLETO ==========
+        console.log('🚀 Sistema Responsável - LAÇO SEGURO');
+
+        // Pulseiras de Demonstração
+        const PULSEIRAS_DEMO = [
+            {
+                id: "LJDEMO01",
+                pulseiraCode: "LJDEMO01",
+                nome: "Maria Silva Santos",
+                telefone: "(11) 99999-9999",
+                tipoSanguineo: "O+",
+                responsavel: "Carlos Silva",
+                alergias: "Penicilina, Amendoim",
+                medicamentos: "Insulina, Losartana",
+                condicoes: "Diabetes Tipo 2, Hipertensão",
+                dataCriacao: "15/03/2024",
+                dataAtualizacao: new Date().toISOString(),
+                criadoPor: "demo",
+                status: "ativa"
+            },
+            {
+                id: "LJDEMO02",
+                pulseiraCode: "LJDEMO02",
+                nome: "João Oliveira Pereira",
+                telefone: "(11) 98888-8888",
+                tipoSanguineo: "A-",
+                responsavel: "Ana Pereira",
+                alergias: "Iodo, Mariscos",
+                medicamentos: "Warfarina, AAS",
+                condicoes: "Problema Cardíaco, AVC Prévio",
+                dataCriacao: "15/03/2024",
+                dataAtualizacao: new Date().toISOString(),
+                criadoPor: "demo",
+                status: "ativa"
+            },
+            {
+                id: "LJDEMO03",
+                pulseiraCode: "LJDEMO03",
+                nome: "Ana Costa Rodrigues",
+                telefone: "(11) 97777-7777",
+                tipoSanguineo: "B+",
+                responsavel: "Pedro Rodrigues",
+                alergias: "Poeira, Ácaros",
+                medicamentos: "Bombinha de Asma, Antialérgico",
+                condicoes: "Asma Grave, Rinite Alérgica",
+                dataCriacao: "15/03/2024",
+                dataAtualizacao: new Date().toISOString(),
+                criadoPor: "demo",
+                status: "ativa"
+            }
+        ];
+
+        // Elementos DOM
+        const loginContainer = document.getElementById('login-container');
+        const responsavelApp = document.getElementById('responsavel-app');
+        const loginBtn = document.getElementById('loginBtn');
+        const saveBtn = document.getElementById('saveBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        let currentPulseira = null;
+
+        // Carregar pulseiras demo
+        function carregarPulseirasDemo() {
+            const pulseirasExistentes = JSON.parse(localStorage.getItem('lacoSeguroPulseiras')) || [];
+            
+            if (pulseirasExistentes.length === 0) {
+                localStorage.setItem('lacoSeguroPulseiras', JSON.stringify(PULSEIRAS_DEMO));
+                console.log('✅ Pulseiras demo carregadas no Responsável');
+            }
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('📋 Inicializando sistema responsável...');
+            carregarPulseirasDemo();
+            setupEvents();
+            checkSession();
+        });
+
+        function setupEvents() {
+            // Login
+            document.getElementById('responsavelLoginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                login();
+            });
+
+            // Salvar
+            document.getElementById('responsavelMedicalForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                salvarAlteracoes();
+            });
+
+            // Logout
+            logoutBtn.addEventListener('click', function() {
+                logout();
+            });
+
+            // Formatação de telefone
+            document.getElementById('responsavelTelefone').addEventListener('input', formatarTelefone);
+            document.getElementById('pulseiraCode').addEventListener('input', function(e) {
+                this.value = this.value.toUpperCase();
+            });
+        }
+
+        function formatarTelefone(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length <= 11) {
+                value = value.replace(/(\d{2})(\d{0,5})(\d{0,4})/, '($1) $2-$3').trim();
+            }
+            e.target.value = value;
+        }
+
+        async function login() {
+            const codigo = document.getElementById('pulseiraCode').value.trim().toUpperCase();
+            
+            if (!codigo) {
+                mostrarAlerta('login-alerts', 'Digite o código da pulseira', 'error');
+                return;
+            }
+
+            if (!/^LJ[A-Z0-9]{6}$/.test(codigo)) {
+                mostrarAlerta('login-alerts', 'Código inválido. Formato: LJABC123', 'error');
+                return;
+            }
+
+            setLoading(loginBtn, true);
+
+            // Buscar pulseira
+            console.log('🔍 Buscando pulseira:', codigo);
+            const pulseirasAdmin = JSON.parse(localStorage.getItem('lacoSeguroPulseiras')) || [];
+            console.log('📦 Pulseiras no sistema:', pulseirasAdmin);
+            
+            const pulseira = pulseirasAdmin.find(p => p.pulseiraCode === codigo);
+            console.log('✅ Pulseira encontrada:', pulseira);
+
+            if (pulseira) {
+                console.log('🎉 Login bem-sucedido!');
+                entrarNoSistema(pulseira);
+            } else {
+                console.log('❌ Pulseira não encontrada');
+                mostrarAlerta('login-alerts', 
+                    'Pulseira não encontrada! Tente: LJDEMO01, LJDEMO02 ou LJDEMO03', 
+                    'error'
+                );
+            }
+            
+            setLoading(loginBtn, false);
+        }
+
+        function entrarNoSistema(pulseira) {
+            currentPulseira = pulseira;
+            
+            // Mostrar sistema
+            loginContainer.style.display = 'none';
+            responsavelApp.style.display = 'block';
+            
+            // Atualizar informações
+            document.getElementById('welcomeResponsavel').textContent = `Olá, ${pulseira.responsavel}`;
+            document.getElementById('pulseiraCodeBadge').textContent = pulseira.pulseiraCode;
+            document.getElementById('pulseiraNome').textContent = pulseira.nome;
+            document.getElementById('pulseiraCodeDisplay').textContent = pulseira.pulseiraCode;
+            document.getElementById('pulseiraResponsavel').textContent = pulseira.responsavel;
+            
+            // Preencher formulário
+            document.getElementById('responsavelNome').value = pulseira.nome || '';
+            document.getElementById('responsavelTelefone').value = pulseira.telefone || '';
+            document.getElementById('responsavelTipoSanguineo').value = pulseira.tipoSanguineo || '';
+            document.getElementById('responsavelResponsavel').value = pulseira.responsavel || '';
+            document.getElementById('responsavelAlergias').value = pulseira.alergias || '';
+            document.getElementById('responsavelMedicamentos').value = pulseira.medicamentos || '';
+            document.getElementById('responsavelCondicoes').value = pulseira.condicoes || '';
+            
+            // Gerar QR Code
+            gerarQRCode(pulseira);
+            
+            // Salvar sessão
+            sessionStorage.setItem('pulseiraAtual', JSON.stringify(pulseira));
+            
+            mostrarAlerta('responsavel-alerts', 
+                `Bem-vindo, ${pulseira.responsavel}! Pulseira carregada com sucesso.`, 
+                'success'
+            );
+        }
+
+        async function salvarAlteracoes() {
+            if (!currentPulseira) {
+                mostrarAlerta('responsavel-alerts', 'Nenhuma pulseira carregada.', 'error');
+                return;
+            }
+
+            setLoading(saveBtn, true);
+
+            // Validar campos obrigatórios
+            const nome = document.getElementById('responsavelNome').value.trim();
+            const telefone = document.getElementById('responsavelTelefone').value.trim();
+            const tipoSanguineo = document.getElementById('responsavelTipoSanguineo').value;
+            const responsavel = document.getElementById('responsavelResponsavel').value.trim();
+
+            if (!nome || !telefone || !tipoSanguineo || !responsavel) {
+                mostrarAlerta('responsavel-alerts', 'Preencha todos os campos obrigatórios.', 'error');
+                setLoading(saveBtn, false);
+                return;
+            }
+
+            // Coletar dados atualizados
+            const dadosAtualizados = {
+                ...currentPulseira,
+                nome: nome,
+                telefone: telefone,
+                tipoSanguineo: tipoSanguineo,
+                responsavel: responsavel,
+                alergias: document.getElementById('responsavelAlergias').value,
+                medicamentos: document.getElementById('responsavelMedicamentos').value,
+                condicoes: document.getElementById('responsavelCondicoes').value,
+                dataAtualizacao: new Date().toISOString()
+            };
+
+            // Salvar no localStorage
+            const pulseiras = JSON.parse(localStorage.getItem('lacoSeguroPulseiras')) || [];
+            const index = pulseiras.findIndex(p => p.pulseiraCode === currentPulseira.pulseiraCode);
+            
+            if (index !== -1) {
+                pulseiras[index] = dadosAtualizados;
+                localStorage.setItem('lacoSeguroPulseiras', JSON.stringify(pulseiras));
+                
+                currentPulseira = dadosAtualizados;
+                sessionStorage.setItem('pulseiraAtual', JSON.stringify(dadosAtualizados));
+                
+                // Atualizar display
+                document.getElementById('pulseiraNome').textContent = dadosAtualizados.nome;
+                document.getElementById('pulseiraResponsavel').textContent = dadosAtualizados.responsavel;
+                
+                mostrarAlerta('responsavel-alerts', 'Alterações salvas com sucesso!', 'success');
+            } else {
+                mostrarAlerta('responsavel-alerts', 'Erro: Pulseira não encontrada no sistema.', 'error');
+            }
+
+            setLoading(saveBtn, false);
+        }
+
+        function logout() {
+            sessionStorage.removeItem('pulseiraAtual');
+            currentPulseira = null;
+            responsavelApp.style.display = 'none';
+            loginContainer.style.display = 'flex';
+            document.getElementById('responsavelLoginForm').reset();
+            mostrarAlerta('login-alerts', 'Logout realizado com sucesso!', 'success');
+        }
+
+        function checkSession() {
+            const sessao = sessionStorage.getItem('pulseiraAtual');
+            if (sessao) {
+                try {
+                    const pulseira = JSON.parse(sessao);
+                    entrarNoSistema(pulseira);
+                } catch (e) {
+                    console.error('Erro ao carregar sessão:', e);
+                    sessionStorage.removeItem('pulseiraAtual');
+                }
+            }
+        }
+
+        function gerarQRCode(pulseira) {
+            const container = document.getElementById('responsavelQrcode');
+            container.innerHTML = '';
+            
+            // URL dinâmica para funcionar em qualquer ambiente
+            const baseUrl = window.location.href;
+            let emergencyPath = '';
+            
+            if (baseUrl.includes('github.io')) {
+                // GitHub Pages
+                const pathParts = baseUrl.split('/');
+                const repoName = pathParts[3];
+                emergencyPath = `${pathParts[0]}//${pathParts[2]}/${repoName}/emergencia.html`;
+            } else {
+                // Localhost ou outros
+                emergencyPath = baseUrl.replace('index.html', 'emergencia.html');
+            }
+            
+            const url = `${emergencyPath}?codigo=${pulseira.pulseiraCode}`;
+            console.log('🔗 QR Code URL:', url);
+            
+            const qr = qrcode(0, 'M');
+            qr.addData(url);
+            qr.make();
+            container.innerHTML = qr.createImgTag(5);
+        }
+
+        function testarEmergencia() {
+            if (currentPulseira) {
+                const baseUrl = window.location.href;
+                let emergencyPath = '';
+                
+                if (baseUrl.includes('github.io')) {
+                    const pathParts = baseUrl.split('/');
+                    const repoName = pathParts[3];
+                    emergencyPath = `${pathParts[0]}//${pathParts[2]}/${repoName}/emergencia.html`;
+                } else {
+                    emergencyPath = baseUrl.replace('index.html', 'emergencia.html');
+                }
+                
+                window.open(`${emergencyPath}?codigo=${currentPulseira.pulseiraCode}`, '_blank');
+            } else {
+                mostrarAlerta('responsavel-alerts', 'Carregue uma pulseira primeiro.', 'error');
+            }
+        }
+
+        function mostrarAlerta(containerId, mensagem, tipo = 'success') {
+            const container = document.getElementById(containerId);
+            const alerta = document.createElement('div');
+            alerta.className = `alert ${tipo}`;
+            alerta.innerHTML = `
+                <i class="fas fa-${tipo === 'success' ? 'check' : 'exclamation-triangle'}"></i>
+                ${mensagem}s
+            `;
+            container.appendChild(alerta);
+            
+            setTimeout(() => alerta.remove(), 5000);
+        }
+
+        function setLoading(botao, carregando) {
+            if (carregando) {
+                botao.classList.add('loading');
+                botao.disabled = true;
+            } else {
+                botao.classList.remove('loading');
+                botao.disabled = false;
+            }
+        }
+
+        window.testarEmergencia = testarEmergencia;
+    </script>
+</body>
+</html>

@@ -1,0 +1,497 @@
+/* ========== RESPONSIVE STYLES ========== */
+
+/* Tablets e Dispositivos Médios */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    /* Header Responsivo */
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .user-info {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .user-welcome {
+        text-align: center;
+    }
+
+    .logo {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .logo h1 {
+        font-size: 1.5rem;
+    }
+
+    /* Login Responsivo */
+    .login-card {
+        padding: 30px 20px;
+        margin: 20px;
+    }
+
+    .login-header i {
+        font-size: 2.5rem;
+    }
+
+    .login-header h1 {
+        font-size: 1.5rem;
+    }
+
+    /* Conteúdo Principal */
+    .main-content {
+        padding: 40px 0;
+    }
+
+    .section-title {
+        font-size: 1.6rem;
+        margin-bottom: 30px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    /* Formulários */
+    .form-row .form-group {
+        flex: 1 1 100%;
+    }
+
+    /* Botões */
+    .actions {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 300px;
+        margin-bottom: 10px;
+    }
+
+    /* Lista de Perfis */
+    .profiles-list {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .profile-item {
+        padding: 15px;
+    }
+
+    /* Modal */
+    .modal-content {
+        padding: 20px;
+        margin: 20px;
+    }
+
+    /* Footer */
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-section {
+        flex: 1 1 100%;
+    }
+
+    /* Grid de Informações */
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    /* Botões de Contato */
+    .contact-buttons {
+        flex-direction: column;
+    }
+
+    .contact-buttons .btn {
+        width: 100%;
+    }
+
+    /* Admin Actions */
+    .admin-actions {
+        flex-direction: column;
+    }
+
+    .admin-actions .btn {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-number {
+        font-size: 1.5rem;
+    }
+}
+
+/* Celulares e Dispositivos Pequenos */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 10px;
+    }
+
+    /* Header Mobile */
+    header {
+        padding: 15px 0;
+    }
+
+    .logo {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .logo i {
+        font-size: 2rem;
+    }
+
+    .logo h1 {
+        font-size: 1.3rem;
+    }
+
+    .logo p {
+        font-size: 0.9rem;
+    }
+
+    /* Login Mobile */
+    .login-container {
+        padding: 10px;
+    }
+
+    .login-card {
+        padding: 25px 15px;
+    }
+
+    .login-header h1 {
+        font-size: 1.3rem;
+    }
+
+    .login-header p {
+        font-size: 0.9rem;
+    }
+
+    /* Conteúdo Mobile */
+    .main-content {
+        padding: 30px 0;
+    }
+
+    .section-title {
+        font-size: 1.4rem;
+        margin-bottom: 25px;
+    }
+
+    .card {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+
+    /* Botões Mobile */
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+
+    /* Stats Grid Mobile */
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-number {
+        font-size: 1.5rem;
+    }
+
+    /* QR Code Mobile */
+    .qr-code {
+        padding: 10px;
+    }
+
+    .qr-code img {
+        max-width: 200px;
+        height: auto;
+    }
+
+    /* Modal Mobile */
+    .modal-content {
+        padding: 15px;
+        margin: 10px;
+    }
+
+    .modal-title {
+        font-size: 1.3rem;
+    }
+
+    /* Emergency Page Mobile */
+    .emergency-alert {
+        padding: 15px;
+    }
+
+    .emergency-alert h2 {
+        font-size: 1.3rem;
+    }
+
+    .profile-emergency {
+        padding: 20px 15px;
+    }
+
+    .instructions {
+        padding: 30px 15px;
+    }
+
+    .instructions i {
+        font-size: 2.5rem;
+    }
+
+    .samu-button {
+        padding: 12px 20px;
+        font-size: 1rem;
+        width: 100%;
+    }
+
+    /* Profile Items Mobile */
+    .profile-item-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .profile-item-name {
+        font-size: 1.1rem;
+    }
+
+    .pulseira-code-badge {
+        font-size: 0.7rem;
+    }
+}
+
+/* Dispositivos Muito Pequenos */
+@media (max-width: 320px) {
+    .container {
+        padding: 0 5px;
+    }
+
+    .login-card {
+        padding: 20px 10px;
+    }
+
+    .card {
+        padding: 10px;
+    }
+
+    .btn {
+        padding: 8px 15px;
+        font-size: 0.85rem;
+    }
+
+    .section-title {
+        font-size: 1.2rem;
+    }
+
+    .logo h1 {
+        font-size: 1.1rem;
+    }
+}
+
+/* Tablets na Horizontal */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .profiles-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .container {
+        padding: 0 30px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Ajustes para Telas Grandes */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1140px;
+    }
+}
+
+/* Acessibilidade - Redução de Movimento */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .btn:hover:not(.loading) {
+        transform: none;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+
+    .profile-item:hover {
+        transform: none;
+    }
+
+    .samu-button:hover {
+        transform: none;
+    }
+}
+
+/* Modo Escuro (Opcional) */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --light-bg: #1a1a1a;
+        --white: #2d2d2d;
+        --text-dark: #e0e0e0;
+        --text-light: #a0a0a0;
+    }
+
+    .card {
+        background-color: var(--white);
+        color: var(--text-dark);
+    }
+
+    .form-control {
+        background-color: #3d3d3d;
+        border-color: #555;
+        color: var(--text-dark);
+    }
+
+    .form-control:focus {
+        background-color: #3d3d3d;
+        color: var(--text-dark);
+    }
+
+    .login-card {
+        background-color: var(--white);
+        color: var(--text-dark);
+    }
+}
+
+/* Impressão */
+@media print {
+    .login-container,
+    .logout-btn,
+    .admin-actions,
+    .contact-buttons,
+    footer,
+    .samu-button,
+    .btn-secondary {
+        display: none !important;
+    }
+
+    .main-content {
+        padding: 0;
+    }
+
+    .card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        break-inside: avoid;
+    }
+
+    body {
+        background: white;
+        color: black;
+        font-size: 12pt;
+    }
+
+    .qr-code {
+        border: 1px solid #ccc;
+    }
+
+    .section-title {
+        color: black;
+    }
+
+    .profile-emergency {
+        box-shadow: none;
+        border: 2px solid #ccc;
+    }
+
+    /* Garantir que as informações críticas sejam visíveis */
+    .critical-info {
+        background: #f0f0f0 !important;
+        border: 1px solid #ccc;
+    }
+}
+
+/* Alturas específicas para mobile */
+@media (max-height: 700px) {
+    .login-container {
+        min-height: 100vh;
+        padding: 20px 0;
+    }
+
+    .login-card {
+        margin: 10px;
+    }
+}
+
+/* Orientação Landscape em mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+    .login-container {
+        min-height: auto;
+        padding: 20px 0;
+    }
+
+    .login-card {
+        max-width: 90%;
+        margin: 10px auto;
+    }
+
+    .main-content {
+        padding: 20px 0;
+    }
+}
+
+/* Melhorias de toque para dispositivos touch */
+@media (hover: none) and (pointer: coarse) {
+    .btn:hover:not(.loading) {
+        transform: none;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+
+    .profile-item:hover {
+        transform: none;
+    }
+
+    /* Aumentar área de toque para botões */
+    .btn {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .profile-action-btn {
+        width: 44px;
+        height: 44px;
+    }
+}
